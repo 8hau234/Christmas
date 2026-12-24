@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Puku ❤️</title>
+
+  <!-- Google Fonts: Playfair Display (elegant serif) + Plus Jakarta Sans (clean body) + Caveat (handwritten note accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       AMBIENT SNOWFALL CANVAS
+       Gentle continuous falling snow in the background
+       ========================================================= -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       FAIRY LIGHTS GARLAND (Top Header)
+       Soft glowing bulbs along the top of the screen
+       ========================================================= -->
+  <header class="fairy-lights-bar" aria-hidden="true">
+    <div class="wire"></div>
+    <ul class="bulbs" id="fairy-bulbs"></ul>
+  </header>
+
+  <!-- =========================================================
+       COZY MUSIC TOGGLE (Floating Corner Button)
+       TODO: Replace the `src` path below with your own MP3/WAV file,
+       e.g., "assets/christmas-lofi.mp3"
+       ========================================================= -->
+  <div class="music-player">
+    <audio id="bg-music" loop preload="none">
+      <source src="assets/cozy-christmas-lofi.mp3" type="audio/mpeg" />
+    </audio>
+    <button
+      id="music-toggle"
+      class="music-btn"
+      type="button"
+      aria-label="Play cozy Christmas music"
+      aria-pressed="false"
+    >
+      <span class="music-icon" aria-hidden="true">🎵</span>
+      <span class="music-label">Play Cozy Music</span>
+      <span class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+    <p id="music-toast" class="music-toast" role="status" aria-live="polite"></p>
+  </div>
+
+  <main>
+    <!-- =======================================================
+         1. HERO SECTION
+         ======================================================= -->
+    <section id="hero" class="hero section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow fade-up">December 25th • For My Favorite Person</p>
+        <h1 class="hero-title">
+          <span id="typewriter-text" data-text="Merry Christmas, Puku ❤️"></span>
+          <span class="cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-subtitle fade-up delay-1">
+          I made a little corner of the internet just for you, filled with warm lights,
+          favorite memories, and all the reasons you mean the world to me.
+        </p>
+        <a href="#love-letter" class="btn-primary fade-up delay-2" id="open-surprise-btn">
+          <span>Open Your Christmas Surprise</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         2. LOVE LETTER CARD (Interactive Envelope)
+         ======================================================= -->
+    <section id="love-letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">A Note From My Heart</span>
+          <h2>Your Christmas Letter</h2>
+          <p class="section-desc">Tap the sealed envelope to open your letter.</p>
+        </div>
+
+        <div class="envelope-stage">
+          <div
+            id="envelope"
+            class="envelope"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Open Christmas love letter"
+          >
+            <!-- Envelope Back & Flap -->
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+
+            <!-- The Letter Paper Inside -->
+            <article class="letter-paper" aria-hidden="true">
+              <div class="letter-inner">
+                <p class="letter-date">Merry Christmas, My Love</p>
+                <p class="letter-greeting">Dearest Puku,</p>
+                <p>
+                  This year has been brighter, softer, and infinitely happier simply because
+                  you were in it. From our quiet late night talks to the little everyday
+                  moments that always make me smile, you are my favorite part of every single day.
+                </p>
+                <p>
+                  Thank you for your warmth, your laughter, and the way you make even the
+                  coldest winter days feel like home. I hope this Christmas brings you as
+                  much joy as you bring into my life all year round.
+                </p>
+                <p class="letter-signoff">
+                  Forever yours,<br />
+                  <span class="signature">Puntu ❤️</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- Envelope Front Pocket & Wax Seal -->
+            <div class="envelope-front"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <span>❤️</span>
+            </div>
+          </div>
+
+          <button id="toggle-letter-btn" class="btn-secondary" type="button">
+            Open Envelope
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. 'WHY I LOVE YOU' ADVENT / MEMORY CARDS
+         TODO: Customize each card's title, message, or add a photo!
+         To add a photo inside a card back, uncomment the <img> tag
+         and point `src` to your image (e.g., "assets/photo1.jpg").
+         ======================================================= -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Little Gifts For You</span>
+          <h2>6 Reasons I Adore You</h2>
+          <p class="section-desc">Tap any festive gift card to unwrap a memory or reason.</p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">01</span>
+                <span class="card-emoji" aria-hidden="true">🎁</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory1.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">✨</span>
+                <h3>Your Laugh</h3>
+                <p>
+                  The way your eyes light up when you laugh is still my absolute favorite
+                  sight in the entire world.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front ornament-style">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">02</span>
+                <span class="card-emoji" aria-hidden="true">🎄</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory2.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">☕</span>
+                <h3>Cozy Mornings</h3>
+                <p>
+                  Every slow morning spent together feels like a warm blanket and a fresh
+                  cup of cocoa.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">03</span>
+                <span class="card-emoji" aria-hidden="true">❄️</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory3.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">💫</span>
+                <h3>Your Kindness</h3>
+                <p>
+                  You care so deeply and effortlessly for the people around you, and it inspires
+                  me every single day.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front ornament-style">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">04</span>
+                <span class="card-emoji" aria-hidden="true">🕯️</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory4.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">📸</span>
+                <h3>Our Adventures</h3>
+                <p>
+                  Even a quick errand or a random walk turns into my favorite memory when
+                  I'm holding your hand.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">05</span>
+                <span class="card-emoji" aria-hidden="true">🌟</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory5.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">🎶</span>
+                <h3>Inside Jokes</h3>
+                <p>
+                  Nobody else gets our weird little jokes the way you do, and I wouldn't
+                  trade that for anything.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="memory-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card-inner">
+              <div class="card-front ornament-style">
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="card-number">06</span>
+                <span class="card-emoji" aria-hidden="true">❤️</span>
+                <h3>Tap to Unwrap</h3>
+              </div>
+              <div class="card-back">
+                <!-- Optional photo: <img src="assets/memory6.jpg" alt="Our favorite memory" class="card-photo" /> -->
+                <span class="card-back-icon" aria-hidden="true">🏡</span>
+                <h3>Being Myself</h3>
+                <p>
+                  With you, I never have to pretend. You are my safe place, my best friend,
+                  and my home.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. INTERACTIVE CHRISTMAS TREE & WISH MAKER
+         Click the tree or button to light it up & burst sparkles!
+         ======================================================= -->
+    <section id="tree-wish" class="section tree-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Make A Wish</span>
+          <h2>Light Up Our Christmas Tree</h2>
+          <p class="section-desc">
+            Type a Christmas wish below (or just tap the tree) to light it up with magic.
+          </p>
+        </div>
+
+        <div class="tree-card">
+          <!-- Sparkle / Confetti Overlay Canvas -->
+          <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+          <div class="tree-stage">
+            <button
+              id="tree-btn"
+              class="christmas-tree"
+              type="button"
+              aria-label="Light up the Christmas tree"
+              aria-pressed="false"
+            >
+              <!-- Star on Top -->
+              <svg class="tree-svg" viewBox="0 0 260 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Star -->
+                <path
+                  class="tree-star"
+                  d="M130 12L137.8 31.4L158.8 32.8L142.6 46.2L147.8 66.6L130 55.4L112.2 66.6L117.4 46.2L101.2 32.8L122.2 31.4L130 12Z"
+                />
+                <!-- Tree Tiers -->
+                <polygon class="tree-tier" points="130,45 78,118 182,118" />
+                <polygon class="tree-tier" points="130,88 60,178 200,178" />
+                <polygon class="tree-tier" points="130,136 42,242 218,242" />
+                <!-- Trunk -->
+                <rect class="tree-trunk" x="112" y="242" width="36" height="44" rx="5" />
+                <!-- Ornaments / Lights -->
+                <circle class="tree-light l1" cx="130" cy="86" r="5.5" />
+                <circle class="tree-light l2" cx="106" cy="108" r="5" />
+                <circle class="tree-light l3" cx="154" cy="108" r="5" />
+                <circle class="tree-light l4" cx="118" cy="142" r="5.5" />
+                <circle class="tree-light l5" cx="146" cy="150" r="5.5" />
+                <circle class="tree-light l6" cx="88" cy="164" r="5" />
+                <circle class="tree-light l7" cx="172" cy="164" r="5" />
+                <circle class="tree-light l8" cx="102" cy="202" r="6" />
+                <circle class="tree-light l9" cx="134" cy="192" r="6" />
+                <circle class="tree-light l10" cx="164" cy="210" r="6" />
+                <circle class="tree-light l11" cx="72" cy="226" r="5.5" />
+                <circle class="tree-light l12" cx="188" cy="228" r="5.5" />
+              </svg>
+            </button>
+          </div>
+
+          <form id="wish-form" class="wish-form">
+            <label for="wish-input" class="sr-only">Your Christmas wish</label>
+            <input
+              id="wish-input"
+              type="text"
+              placeholder="Write a Christmas wish..."
+              maxlength="120"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary" id="make-wish-btn">
+              Light Tree &amp; Make Wish ✨
+            </button>
+          </form>
+
+          <p id="wish-output" class="wish-output" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with all my love for <strong>Puku</strong> • Christmas 2026 ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
